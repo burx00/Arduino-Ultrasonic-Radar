@@ -9,7 +9,7 @@ int pos = 90;
 int direction = -1;
 
 unsigned long previousMillis = 0;
-int speedDelay = 75;   // smaller = faster, bigger = slower
+int speedDelay = 75;  
 
 
 void setup() {
@@ -28,7 +28,6 @@ void setup() {
 
 void loop() {
 
-  // Smooth servo movement
   unsigned long currentMillis = millis();
 
   if (currentMillis - previousMillis >= speedDelay) {
@@ -40,14 +39,11 @@ void loop() {
     radarServo.write(pos);
 
 
-    // Reached 0 degrees
     if (pos <= 10) {
       direction = 1;
 
     }
 
-
-    // Reached 180 degrees
     if (pos >= 170) {
       direction = -1;
 
@@ -55,19 +51,13 @@ void loop() {
 
   }
 
-
-  // Ultrasonic detection
   int distance = getDistance();
 
-
-  // Send angle and distance to Processing
   Serial.print(pos);
   Serial.print(",");
   Serial.println(distance);
 
 }
-
-
 
 int getDistance(){
 
@@ -78,7 +68,6 @@ int getDistance(){
   delayMicroseconds(10);
 
   digitalWrite(trigPin, LOW);
-
 
   long duration = pulseIn(echoPin, HIGH, 30000);
 
